@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: invoice-dispute-resolution
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: invoice-dispute-resolution
+  template:
+    metadata:
+      labels:
+        app: invoice-dispute-resolution
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: api
+          image: invoice-dispute-resolution:latest
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+          envFrom:
+            - secretRef:
+                name: invoice-dispute-resolution-secrets
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: audit
+              mountPath: /app/.audit
+            - name: state
+              mountPath: /app/.local_state
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: audit
+          emptyDir: {}
+        - name: state
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: invoice-dispute-resolution
+spec:
+  selector:
+    app: invoice-dispute-resolution
+  ports:
+    - port: 80
+      targetPort: 8080

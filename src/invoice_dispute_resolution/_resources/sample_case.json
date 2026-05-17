@@ -1,0 +1,11 @@
+{
+  "channel": "email",
+  "customer_text": "Customer:CUST-001 Invoice:INV-1001 Shipment:SHP-77 Contract:CON-001 Charge:DND invoice_date:2026-03-12 amount:150 detention charge seems unfair",
+  "attachments": [],
+  "metadata": {
+    "route": "EU-NORTH",
+    "region": "EU",
+    "currency": "USD",
+    "access_tags": ["eu", "billing"]
+  }
+}

@@ -1,0 +1,11 @@
+Invoice Dispute Resolution
+
+This repository contains an original reference implementation for a controlled invoice dispute resolution workflow.
+
+It is designed to demonstrate software architecture patterns such as typed contracts, evidence packages, deterministic validation, human approval, controlled tool access, and audit logging.
+
+It does not contain proprietary customer, contract, invoice, shipment, pricing, billing, ERP, or CRM data.
+
+All sample data is synthetic and used only for local development, testing, and demonstration.
+
+This repository is not a production billing, ERP, CRM, or customer service system.

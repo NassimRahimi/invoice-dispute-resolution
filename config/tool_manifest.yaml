@@ -1,0 +1,54 @@
+tools:
+  - name: crm_case_lookup
+    kind: read
+    allowed: true
+    requires_approval: false
+    allowed_requesters: [orchestrator]
+  - name: invoice_lookup
+    kind: read
+    allowed: true
+    requires_approval: false
+    allowed_requesters: [orchestrator]
+  - name: shipment_lookup
+    kind: read
+    allowed: true
+    requires_approval: false
+    allowed_requesters: [orchestrator]
+  - name: contract_lookup
+    kind: read
+    allowed: true
+    requires_approval: false
+    allowed_requesters: [orchestrator]
+  - name: pricing_validation
+    kind: decision
+    allowed: true
+    requires_approval: false
+    allowed_requesters: [orchestrator]
+  - name: risk_score
+    kind: decision
+    allowed: true
+    requires_approval: false
+    allowed_requesters: [orchestrator]
+  - name: customer_response_draft
+    kind: write
+    allowed: true
+    requires_approval: true
+    allowed_requesters: [orchestrator]
+    required_fields: [body]
+  - name: crm_note_update
+    kind: write
+    allowed: true
+    requires_approval: true
+    allowed_requesters: [orchestrator]
+    required_fields: [note]
+  - name: billing_adjustment_request
+    kind: write
+    allowed: true
+    requires_approval: true
+    allowed_requesters: [orchestrator]
+  - name: case_status_update
+    kind: write
+    allowed: true
+    requires_approval: true
+    allowed_requesters: [orchestrator]
+    required_fields: [status]

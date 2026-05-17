@@ -1,0 +1,10 @@
+services:
+  idr-api:
+    build: .
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env.example
+    volumes:
+      - ./.audit:/app/.audit
+      - ./.local_state:/app/.local_state
